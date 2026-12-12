@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #09090A;
+  --color-obsidian-surface: #12110F;
+  --color-obsidian-elevated: #171512;
+  --color-gold: #D8BC8E;
+  --color-gold-bright: #E8CFA4;
+  --color-gold-muted: #9E8762;
+  --color-ivory: #F5EFE4;
+  --color-stone-muted: #A49B8E;
+
+  --font-display: "Antonio", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Arabic", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09090A;
+    color: #F5EFE4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  html[dir="rtl"] .font-display-editorial {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
+  html[dir="ltr"] .font-display-editorial {
+    font-family: var(--font-display);
+  }
+
+  /* Optical compensation for light text on deep obsidian */
+  body {
+    letter-spacing: 0.008em;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] body {
+    letter-spacing: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D8BC8E;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle gold scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 188, 142, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 188, 142, 0.42);
+}
